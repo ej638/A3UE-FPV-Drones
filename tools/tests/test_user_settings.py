@@ -48,7 +48,7 @@ private _s = {[_this] call A3UE_fnc_fpv_userSetting};
 [("rivalsEnabled" call _s),"rivals default"] call _assert;
 [!("debug" call _s),"debug default"] call _assert;
 [("swarmEnabled" call _s),"swarm default on"] call _assert;
-[("swarmSize" call _s) == 7,"swarm size default (EJ: 7)"] call _assert;
+[("swarmSize" call _s) == 5,"swarm size default (EJ 28 Nov: 5)"] call _assert;
 // Every valid value passes through.
 {missionNamespace setVariable ["A3UE_FPV_siteFrequency",_x]; [("siteFrequency" call _s) == _x,_x] call _assert;} forEach ["OFF","LESS","NORMAL","MORE","ALWAYS"];
 {missionNamespace setVariable ["A3UE_FPV_sitePerSite",_x]; [("sitePerSite" call _s) == _x,_x] call _assert;} forEach ["FEWER","NORMAL","MORE"];
@@ -70,7 +70,7 @@ missionNamespace setVariable ["A3UE_FPV_supportEnabled",1]; [("supportEnabled" c
 missionNamespace setVariable ["A3UE_FPV_swarmEnabled",false]; [!("swarmEnabled" call _s),"swarm off"] call _assert;
 missionNamespace setVariable ["A3UE_FPV_swarmEnabled","no"]; [("swarmEnabled" call _s),"swarm non-Boolean"] call _assert;
 {missionNamespace setVariable ["A3UE_FPV_swarmSize",_x # 0]; [("swarmSize" call _s) == (_x # 1),str _x] call _assert;}
- forEach [[3,3],[8,8],[5.4,5],[1,3],[12,8],["6",7]];
+ forEach [[3,3],[8,8],[7,7],[5.4,5],[1,3],[12,8],["6",5]];
 [isNil {["unknown"] call A3UE_fnc_fpv_userSetting},"unknown name"] call _assert;
 ''')
 
@@ -204,9 +204,9 @@ private _default = {
 [((_byName get "A3UE_FPV_lowRunWeight") # 4) isEqualTo [0,1,1 / 3,0,true],"low approach slider 0-100%"] call _assert;
 [((_byName get "A3UE_FPV_lowRunWeight") # 3) # 1 == "STR_A3UE_FPV_SET_SUB_ATTACKS","low approach under Drone attacks"] call _assert;
 [((_byName get "A3UE_FPV_supportMinWarTier") # 4) isEqualTo [1,10,3,0],"war tier slider 1-10"] call _assert;
-// 1.0.9: the friendly swarm in the commander's menu, on by default; its size 3-8, default 7 (EJ).
+// 1.0.9: the friendly swarm in the commander's menu, on by default; its size 3-8, default 5 (EJ 28 Nov; was 7).
 [(["A3UE_FPV_swarmEnabled"] call _default),"swarm default on"] call _assert;
-[((_byName get "A3UE_FPV_swarmSize") # 4) isEqualTo [3,8,7,0],"swarm size slider 3-8, 7"] call _assert;
+[((_byName get "A3UE_FPV_swarmSize") # 4) isEqualTo [3,8,5,0],"swarm size slider 3-8, 5"] call _assert;
 // EJ after session SW2: in their own "Friendly supports" section, not under the enemy supports.
 {[((_byName get _x) # 3) # 1 == "STR_A3UE_FPV_SET_SUB_FRIENDLY",_x + " under Friendly supports"] call _assert;} forEach ["A3UE_FPV_swarmEnabled","A3UE_FPV_swarmSize"];
 [(((_byName get "A3UE_FPV_siteFrequency") # 4) # 0) isEqualTo ["OFF","LESS","NORMAL","MORE","ALWAYS"],"frequency values"] call _assert;

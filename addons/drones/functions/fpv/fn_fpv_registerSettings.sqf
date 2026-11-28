@@ -54,14 +54,15 @@ private _text = {[localize format ["STR_A3UE_FPV_SET_%1", _this], localize forma
 	1, {if (isServer) then {diag_log format ["[A3UE_FPV] setting rivalsEnabled=%1", _this];};}
 ] call CBA_fnc_addSetting;
 
-// 1.0.9: the friendly FPV drone swarm in the commander's Supports menu, and its size.
+// 1.0.9: the friendly FPV drone swarm in the commander's Supports menu, and its size
+// (default 5 after 1.0.10, was 7: EJ, 28 November, for frame rate under heavy server load).
 [
 	"A3UE_FPV_swarmEnabled", "CHECKBOX", "SWARM" call _text, _friendly, true,
 	1, {if (isServer) then {diag_log format ["[A3UE_FPV] setting swarmEnabled=%1", _this];};}
 ] call CBA_fnc_addSetting;
 
 [
-	"A3UE_FPV_swarmSize", "SLIDER", "SWARMSIZE" call _text, _friendly, [3, 8, 7, 0],
+	"A3UE_FPV_swarmSize", "SLIDER", "SWARMSIZE" call _text, _friendly, [3, 8, 5, 0],
 	1, {if (isServer) then {diag_log format ["[A3UE_FPV] setting swarmSize=%1", _this];};}
 ] call CBA_fnc_addSetting;
 

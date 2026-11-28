@@ -2,6 +2,10 @@
 
 All notable changes to [A3UE] AI FPV Drones. Versions match the Steam Workshop item.
 
+## 1.0.11
+
+- **The drone swarm sends five drones by default** (was seven), to go easier on the frame rate when the server is busy. The **FPV swarm size** setting still goes from 3 to 8; a size you set yourself is kept.
+
 ## 1.0.10
 
 - **Fixed: the drone swarm never came on a dedicated server.** When the commander was not also the host (a dedicated server, with or without a headless client), the swarm call took the support point and the money and showed the call area, but no drones launched, and every later call was refused until the mission restarted. Player-hosted games were not affected.

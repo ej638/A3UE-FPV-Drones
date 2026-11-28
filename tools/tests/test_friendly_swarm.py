@@ -215,8 +215,8 @@ class SwarmSQF(unittest.TestCase):
     def test_settings_defaults_and_clamps(self):
         self.sqf(r'''
 private _s=call _settings;
-[(_s get "size")==7 && {(_s get "maxAT")==4} && {(_s get "radius")==300} && {(_s get "idleS")==60}
- && {(_s get "stationS")==360} && {(_s get "spacing")==15} && {(_s get "safety")==15},"defaults (EJ: seven; SW-1j spacing 15; SW-1g a minute idle; SW-1i four AT)"] call _assert;
+[(_s get "size")==5 && {(_s get "maxAT")==4} && {(_s get "radius")==300} && {(_s get "idleS")==60}
+ && {(_s get "stationS")==360} && {(_s get "spacing")==15} && {(_s get "safety")==15},"defaults (EJ 28 Nov: five; SW-1j spacing 15; SW-1g a minute idle; SW-1i four AT)"] call _assert;
 [(_s get "diveAngle")==40 && {(_s get "diveFacing")==30} && {(_s get "stagger")==0.6} && {(_s get "maxTries")==2} && {(_s get "triesS")==600}
  && {(_s get "launchGap")==1.5} && {(_s get "trailS")==14} && {(_s get "tapGap")==3},"SW-1g/1h/1i: the simple gate, the tries, the launch groups, the tap gap"] call _assert;
 // SW-1i (SW1h: SAMs shot down 17 drones from 1058-1276 m; Arma's MIM-145 and S-750 do not fire inside 1000 m).
@@ -1001,8 +1001,8 @@ missionNamespace setVariable ["A3UE_FPV_catalog",createHashMapFromArray [["kvn",
 [([[5000,5000,0]] call A3UE_fnc_fpv_swarmRequest) isEqualTo [false,"NO_DRONE_PACK"],"no rebel-side drones"] call _assert;
 ''')
         self.assertRegex(out, r'event=CALLED center=\[1000,1000,0\] size=5 at=4 vehiclesSeen=3 armor=1 launchM=750 bearing=0 from=HOME callerM=-1 families=')
-        self.assertRegex(out, r'event=CALLED center=\[5000,5000,0\] size=7 at=0 vehiclesSeen=0 armor=0 launchM=600 bearing=180 from=CALLER callerM=400 ')
-        self.assertRegex(out, r'event=CALLED center=\[5000,5000,0\] size=7 at=0 vehiclesSeen=0 armor=0 launchM=650 bearing=90 from=CALLER callerM=450 ')
+        self.assertRegex(out, r'event=CALLED center=\[5000,5000,0\] size=5 at=0 vehiclesSeen=0 armor=0 launchM=600 bearing=180 from=CALLER callerM=400 ')
+        self.assertRegex(out, r'event=CALLED center=\[5000,5000,0\] size=5 at=0 vehiclesSeen=0 armor=0 launchM=650 bearing=90 from=CALLER callerM=450 ')
         self.assertRegex(out, r'launchM=750 bearing=180 from=CALLER callerM=700 ')
         self.assertRegex(out, r'launchM=600 bearing=270 from=FACING callerM=28 ')
         self.assertRegex(out, r'launchM=750 bearing=0 from=HOME callerM=-1 ')

@@ -12,8 +12,8 @@ private _number = {
 	(_value max _min) min _max
 };
 private _settings = createHashMapFromArray [
-	// Drones per swarm (EJ after SW1: 7) and the most anti-tank drones in one (EJ: only with vehicles
-	// in the circle; 2, then 4 after SW1h: "we're seeing how strong the armor stands up to drones";
+	// Drones per swarm (EJ after SW1: 7; 28 November: 5 by default) and the most anti-tank drones
+	// in one (EJ: only with vehicles in the circle; 2, then 4 after SW1h: "we're seeing how strong the armor stands up to drones";
 	// all of them with armour in the circle, SW-1j).
 	["size", ["swarmSize"] call A3UE_fnc_fpv_userSetting],
 	["maxAT", round (["A3UE_FPV_swarmMaxAT", 4, 0, 8] call _number)],

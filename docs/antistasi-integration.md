@@ -111,7 +111,7 @@ The commander can call in a swarm of friendly FPV drones from AU's own **Support
 - **What it costs:** 1 support point and 500 money, taken only once the swarm is called. No airport is needed. Like AU's own supports, nothing is refunded.
 - **Cooldown:** AU's support cooldown holds until the swarm is on station (at most two minutes), as AU's planes hold it until they reach their target. Only one swarm can be up at a time.
 - **The swarm:** server-owned drones from the loaded packs, using the rebels' drone classes. They launch behind the commander and fly in overhead. Each takes its own enemy in the circle, and they leave after a minute with nothing left to hit. Players can't take them over with a UAV terminal.
-- **Settings:** **FPV drone swarm (commander)** switches the entry on or off; **FPV swarm size** sets 3–8 drones (7 by default).
+- **Settings:** **FPV drone swarm (commander)** switches the entry on or off; **FPV swarm size** sets 3–8 drones (5 by default).
 
 ## Scheduled attacks
 
